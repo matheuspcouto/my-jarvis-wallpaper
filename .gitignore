@@ -1,0 +1,55 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# .gitignore — My Jarvis Wallpaper | PowerShell, C# e interface web
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# ── Segredos e configuração privada ──────────────────────────────────────────
+**/pairing.key
+**/helper-key.js
+.env
+.env.*
+!.env.example
+**/.jarvis-local-install.json
+**/install-state.json
+*.key
+*.pem
+*.pfx
+*.p12
+
+# ── Binários, dependências baixadas e pacotes ─────────────────────────────────
+*.exe
+*.dll
+*.pdb
+*.zip
+*.msi
+*.nupkg
+bin/
+obj/
+dist/
+build/
+
+# ── Logs e temporários ──────────────────────────────────────────────────────
+*.log
+*.dmp
+*.tmp
+*.previous
+*.bak
+*.orig
+tmp/
+temp/
+.update-*/
+.jarvis-stage-*/
+
+# ── Índices e caches locais ──────────────────────────────────────────────────
+graphify-out/
+node_modules/
+.husky/_/
+*.cache
+
+# ── Editores e sistema operacional ───────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

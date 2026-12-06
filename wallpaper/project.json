@@ -1,0 +1,361 @@
+﻿{
+  "file": "index.html",
+  "title": "My Jarvis Wallpaper",
+  "description": "Relógio, clima, música e métricas de desempenho com cores personalizáveis. Adapta-se a telas verticais e horizontais.",
+  "type": "web",
+  "preview": "preview.jpg",
+  "contentrating": "Everyone",
+  "visibility": "private",
+  "tags": ["Technology"],
+  "general": {
+    "supportsaudioprocessing": true,
+    "properties": {
+      "schemecolor": {
+        "order": 0,
+        "text": "ui_browse_properties_scheme_color",
+        "type": "color",
+        "value": "0 0 0"
+      },
+      "layoutmode": {
+        "order": 1,
+        "text": "<b>Orientação do layout</b>",
+        "type": "combo",
+        "value": "landscape",
+        "options": [
+          {
+            "label": "Horizontal",
+            "value": "landscape"
+          },
+          {
+            "label": "Vertical",
+            "value": "portrait"
+          }
+        ]
+      },
+      "theme": {
+        "order": 2,
+        "text": "<b>Tema</b>",
+        "type": "combo",
+        "value": "dark",
+        "options": [
+          {
+            "label": "Escuro",
+            "value": "dark"
+          },
+          {
+            "label": "Claro",
+            "value": "light"
+          },
+          {
+            "label": "Neon",
+            "value": "neon"
+          },
+          {
+            "label": "Vidro",
+            "value": "glass"
+          },
+          {
+            "label": "AMOLED (preto puro)",
+            "value": "amoled"
+          }
+        ]
+      },
+      "accentcolor": {
+        "order": 3,
+        "text": "Cor principal",
+        "type": "color",
+        "value": "1 0 0"
+      },
+      "accentcolor2": {
+        "order": 4,
+        "text": "Cor secundária",
+        "type": "color",
+        "value": "1 0 0"
+      },
+      "showgreeting": {
+        "order": 5,
+        "text": "<b>Saudação</b>",
+        "type": "bool",
+        "value": true
+      },
+      "showname": {
+        "order": 6,
+        "text": "&nbsp;&nbsp;Mostrar nome",
+        "type": "bool",
+        "value": true,
+        "condition": "showgreeting.value == true"
+      },
+      "customname": {
+        "order": 7,
+        "text": "&nbsp;&nbsp;Nome na saudação (opcional)",
+        "type": "textinput",
+        "value": "",
+        "condition": "showgreeting.value == true && showname.value == true"
+      },
+      "showclock": {
+        "order": 8,
+        "text": "<b>Relógio</b>",
+        "type": "bool",
+        "value": true
+      },
+      "showcore": {
+        "order": 9,
+        "text": "<b>Núcleo animado do Jarvis</b>",
+        "type": "bool",
+        "value": true
+      },
+      "clockstyle": {
+        "order": 10,
+        "text": "&nbsp;&nbsp;Estilo",
+        "type": "combo",
+        "value": "digital",
+        "options": [
+          {
+            "label": "Digital",
+            "value": "digital"
+          },
+          {
+            "label": "Analógico",
+            "value": "analog"
+          },
+          {
+            "label": "Ambos",
+            "value": "both"
+          }
+        ],
+        "condition": "showclock.value == true"
+      },
+      "use24h": {
+        "order": 11,
+        "text": "&nbsp;&nbsp;Formato de 24 horas",
+        "type": "bool",
+        "value": true,
+        "condition": "showclock.value == true"
+      },
+      "showseconds": {
+        "order": 12,
+        "text": "&nbsp;&nbsp;Mostrar segundos",
+        "type": "bool",
+        "value": true,
+        "condition": "showclock.value == true"
+      },
+      "analognumbers": {
+        "order": 13,
+        "text": "&nbsp;&nbsp;Números no mostrador analógico",
+        "type": "bool",
+        "value": true,
+        "condition": "showclock.value == true"
+      },
+      "showdate": {
+        "order": 14,
+        "text": "<b>Data</b>",
+        "type": "bool",
+        "value": true
+      },
+      "showyear": {
+        "order": 15,
+        "text": "&nbsp;&nbsp;Mostrar ano",
+        "type": "bool",
+        "value": true,
+        "condition": "showdate.value == true"
+      },
+      "showweek": {
+        "order": 16,
+        "text": "Número da semana",
+        "type": "bool",
+        "value": true
+      },
+      "showdayofyear": {
+        "order": 17,
+        "text": "Dia do ano",
+        "type": "bool",
+        "value": true
+      },
+      "showweather": {
+        "order": 18,
+        "text": "<b>Clima</b>",
+        "type": "bool",
+        "value": true
+      },
+      "weathercity": {
+        "order": 19,
+        "text": "&nbsp;&nbsp;Cidade (enviada ao Open-Meteo)",
+        "type": "textinput",
+        "value": "",
+        "condition": "showweather.value == true"
+      },
+      "showmusic": {
+        "order": 20,
+        "text": "<b>Música</b> (Spotify e outros)",
+        "type": "bool",
+        "value": true
+      },
+      "showcpu": {
+        "order": 21,
+        "text": "<b>CPU</b>",
+        "type": "bool",
+        "value": true
+      },
+      "showcpuusage": {
+        "order": 22,
+        "text": "&nbsp;&nbsp;Uso (%)",
+        "type": "bool",
+        "value": true,
+        "condition": "showcpu.value == true"
+      },
+      "showcpuname": {
+        "order": 23,
+        "text": "&nbsp;&nbsp;Modelo do processador",
+        "type": "bool",
+        "value": true,
+        "condition": "showcpu.value == true"
+      },
+      "showcputhreads": {
+        "order": 24,
+        "text": "&nbsp;&nbsp;Threads",
+        "type": "bool",
+        "value": true,
+        "condition": "showcpu.value == true"
+      },
+      "showcputemperature": {
+        "order": 25,
+        "text": "&nbsp;&nbsp;Temperatura da CPU",
+        "type": "bool",
+        "value": true,
+        "condition": "showcpu.value == true"
+      },
+      "showram": {
+        "order": 26,
+        "text": "<b>Memória RAM</b>",
+        "type": "bool",
+        "value": true
+      },
+      "showramusage": {
+        "order": 27,
+        "text": "&nbsp;&nbsp;Uso (%)",
+        "type": "bool",
+        "value": true,
+        "condition": "showram.value == true"
+      },
+      "showramcapacity": {
+        "order": 28,
+        "text": "&nbsp;&nbsp;Capacidade e tipo",
+        "type": "bool",
+        "value": true,
+        "condition": "showram.value == true"
+      },
+      "showramdetails": {
+        "order": 29,
+        "text": "&nbsp;&nbsp;Memória usada / total",
+        "type": "bool",
+        "value": true,
+        "condition": "showram.value == true"
+      },
+      "showgpu": {
+        "order": 30,
+        "text": "<b>GPU</b>",
+        "type": "bool",
+        "value": true
+      },
+      "showgpuusage": {
+        "order": 31,
+        "text": "&nbsp;&nbsp;Uso (%)",
+        "type": "bool",
+        "value": true,
+        "condition": "showgpu.value == true"
+      },
+      "showgpuname": {
+        "order": 32,
+        "text": "&nbsp;&nbsp;Modelo da placa de vídeo",
+        "type": "bool",
+        "value": true,
+        "condition": "showgpu.value == true"
+      },
+      "showgpuvram": {
+        "order": 33,
+        "text": "&nbsp;&nbsp;Uso da VRAM",
+        "type": "bool",
+        "value": true,
+        "condition": "showgpu.value == true"
+      },
+      "showgputemperature": {
+        "order": 34,
+        "text": "&nbsp;&nbsp;Temperatura (se disponível)",
+        "type": "bool",
+        "value": true,
+        "condition": "showgpu.value == true"
+      },
+      "showfps": {
+        "order": 35,
+        "text": "&nbsp;&nbsp;Anel de FPS (aplicativo em foco)",
+        "type": "bool",
+        "value": true
+      },
+      "showsysinfo": {
+        "order": 36,
+        "text": "<b>Informações do sistema</b>",
+        "type": "bool",
+        "value": true
+      },
+      "showos": {
+        "order": 37,
+        "text": "&nbsp;&nbsp;Sistema operacional",
+        "type": "bool",
+        "value": true,
+        "condition": "showsysinfo.value == true"
+      },
+      "showmonitors": {
+        "order": 38,
+        "text": "&nbsp;&nbsp;Monitores",
+        "type": "bool",
+        "value": true,
+        "condition": "showsysinfo.value == true"
+      },
+      "showresolution": {
+        "order": 39,
+        "text": "&nbsp;&nbsp;&nbsp;&nbsp;Resolução",
+        "type": "bool",
+        "value": true,
+        "condition": "showmonitors.value == true"
+      },
+      "showrefresh": {
+        "order": 40,
+        "text": "&nbsp;&nbsp;&nbsp;&nbsp;Taxa de atualização (Hz)",
+        "type": "bool",
+        "value": true,
+        "condition": "showmonitors.value == true"
+      },
+      "showdisks": {
+        "order": 41,
+        "text": "<b>Discos</b>",
+        "type": "bool",
+        "value": true
+      },
+      "showdiskio": {
+        "order": 42,
+        "text": "&nbsp;&nbsp;Velocidade de leitura / gravação",
+        "type": "bool",
+        "value": true,
+        "condition": "showdisks.value == true"
+      },
+      "shownetwork": {
+        "order": 43,
+        "text": "<b>Rede</b>",
+        "type": "bool",
+        "value": true
+      },
+      "showtop": {
+        "order": 44,
+        "text": "<b>Processos</b>",
+        "type": "bool",
+        "value": true
+      },
+      "showwarning": {
+        "order": 45,
+        "text": "Aviso quando o helper estiver inativo",
+        "type": "bool",
+        "value": true
+      }
+    }
+  }
+}

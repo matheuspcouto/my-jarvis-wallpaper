@@ -1,0 +1,121 @@
+/* Processos */
+.painel-processos {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  gap: calc(var(--u) * 0.8);
+
+  & > h3 {
+    font-size: calc(var(--u) * 1.6);
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+  }
+}
+
+.colunas-processos {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--u) * 22)), 1fr));
+  gap: calc(var(--u) * 1.4);
+
+  & > div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    max-width: 100%;
+  }
+
+  & h4 {
+    font-size: calc(var(--u) * 1.45);
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: calc(var(--u) * 0.45);
+  }
+
+  & ol {
+    display: grid;
+    flex: 1 1 auto;
+    min-height: 0;
+    grid-auto-rows: minmax(min-content, 1fr);
+    list-style: none;
+    gap: calc(var(--u) * 1.1);
+  }
+
+  & li {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--u) * 0.7);
+    min-width: 0;
+    min-height: 0;
+    font-size: calc(var(--u) * 1.65);
+    line-height: 1.15;
+  }
+}
+
+.processo-resumo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(var(--u) * 0.7);
+  width: 100%;
+  min-width: 0;
+
+  & b {
+    min-width: 0;
+    font-weight: 400;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  & span {
+    color: var(--muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.colunas-processos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+
+  & > div:first-child {
+    padding-right: calc(var(--u) * 1.8);
+    border-right: 1px solid var(--line);
+  }
+
+  & > div + div {
+    padding-left: calc(var(--u) * 1.8);
+  }
+}
+
+#linha-rede-processos {
+  min-width: 0;
+  min-height: 0;
+}
+
+#processos-cpu,
+#processos-ram {
+  gap: calc(var(--u) * 0.75);
+}
+
+.colunas-processos .processo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: stretch;
+  align-content: center;
+  gap: calc(var(--u) * 0.35);
+}
+
+.processo .barra-uso {
+  width: 100%;
+  height: calc(var(--u) * 0.44);
+}

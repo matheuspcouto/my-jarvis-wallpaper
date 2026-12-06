@@ -1,0 +1,109 @@
+/* Sistema */
+.informacoes {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  gap: calc(var(--u) * 1) calc(var(--u) * 2.4);
+  font-size: calc(var(--u) * 1.7);
+
+  & dt {
+    color: var(--muted);
+  }
+
+  & dd {
+    min-width: 0;
+    text-align: right;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+#card-sistema {
+  & .informacoes {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: center;
+    gap: calc(var(--u) * 1.4);
+  }
+
+  & .informacoes .linha {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: calc(var(--u) * 1.4);
+  }
+
+  & .informacoes dd {
+    text-align: right;
+  }
+
+  & #linha-monitores {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: calc(var(--u) * 0.9);
+  }
+
+  & #linha-monitores dt {
+    color: var(--muted);
+    font-size: calc(var(--u) * 1.35);
+    font-weight: 650;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  & #linha-monitores dd {
+    text-align: left;
+  }
+}
+
+#monitores {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: calc(var(--u) * 1);
+
+  & .monitor-linha {
+    display: grid;
+    flex: 1 0 auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: calc(var(--u) * 1.3);
+    padding: calc(var(--u) * 1.4) calc(var(--u) * 1.7);
+    border: 1px solid var(--line);
+    border-radius: calc(var(--u) * 1.4);
+    background: rgba(var(--card-rgb), 0.045);
+    color: var(--text);
+    text-align: left;
+  }
+}
+
+.monitor-indicador {
+  width: calc(var(--u) * 1.6);
+  height: calc(var(--u) * 1.6);
+  border-radius: 50%;
+  background: var(--accent);
+
+  &.secundario {
+    background: var(--muted);
+  }
+}
+
+.monitor-informacoes {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 0.35);
+  min-width: 0;
+}
+
+.monitor-informacoes b,
+.monitor-frequencia {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.monitor-informacoes span {
+  color: var(--muted);
+  font-size: 0.88em;
+}

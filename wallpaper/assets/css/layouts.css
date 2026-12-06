@@ -1,0 +1,383 @@
+body {
+  &.layout-horizontal {
+    & main {
+      width: calc(100vw - 48px);
+      max-width: none;
+      height: calc(100vh - 88px);
+      margin: 20px auto 68px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1fr);
+      grid-template-rows: repeat(4, minmax(0, 1fr));
+      align-content: center;
+      gap: calc(var(--u) * 1.8);
+    }
+
+    & .relogio {
+      grid-column: 2;
+      grid-row: 1 / 5;
+      container-type: inline-size;
+      min-width: 0;
+      height: 100%;
+      justify-content: center;
+      gap: calc(var(--u) * 1.2);
+
+      & > #nucleo-jarvis {
+        order: -1;
+        width: min(calc(var(--u) * 46), 82cqw, 38vh);
+        height: min(calc(var(--u) * 46), 82cqw, 38vh);
+        margin: calc(var(--u) * 1.2) auto;
+      }
+
+      & .saudacao {
+        font-size: calc(var(--u) * 3.05);
+      }
+
+      & .horario {
+        font-size: min(calc(var(--u) * 28), 29cqw, 19vh);
+        white-space: nowrap;
+      }
+
+      & #relogio-analogico {
+        width: min(calc(var(--u) * 43), 78cqw, 31vh);
+      }
+    }
+
+    & .linha-relogio.ambos .horario {
+      font-size: min(calc(var(--u) * 19), 18cqw, 13vh);
+    }
+
+    & .linha-relogio.ambos #relogio-analogico {
+      width: min(calc(var(--u) * 30), 29cqw, 21vh);
+    }
+
+    & .relogio {
+      & .data {
+        font-size: calc(var(--u) * 3.7);
+      }
+
+      & .data-complementar {
+        font-size: calc(var(--u) * 2.3);
+      }
+    }
+
+    & #linha-superior,
+    & #linha-intermediaria,
+    & #linha-rede-processos {
+      display: contents;
+    }
+
+    & #card-desempenho {
+      grid-column: 1;
+      grid-row: 1 / 3;
+      justify-content: flex-start;
+    }
+
+    & #card-processos {
+      grid-column: 1;
+      grid-row: 3;
+    }
+
+    & #card-rede {
+      grid-column: 1;
+      grid-row: 4;
+    }
+
+    & #card-clima {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    & #card-midia {
+      grid-column: 3;
+      grid-row: 2;
+    }
+
+    & #card-discos {
+      grid-column: 3;
+      grid-row: 3;
+    }
+
+    & #card-sistema {
+      grid-column: 3;
+      grid-row: 4;
+    }
+
+    & .card {
+      min-height: 0;
+      overflow: clip;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+
+      & h2 {
+        font-size: calc(var(--u) * 1.95);
+        margin-bottom: calc(var(--u) * 1.4);
+      }
+
+      & :is(.anel-modelo, .anel-detalhes, .card-clima__linha, .disco-resumo, .informacoes) {
+        font-size: calc(var(--u) * 1.95);
+      }
+
+      & :is(.disco-transferencias, .card-midia__tempo, .colunas-processos h4) {
+        font-size: calc(var(--u) * 1.75);
+      }
+    }
+
+    & .colunas-processos li {
+      font-size: calc(var(--u) * 1.9);
+    }
+
+    & .anel-rotulo {
+      font-size: calc(var(--u) * 2.2);
+    }
+
+    & .card-midia__titulo {
+      font-size: calc(var(--u) * 2.7);
+    }
+
+    & .card-midia__artista {
+      font-size: calc(var(--u) * 2.15);
+    }
+
+    & .card-midia__album {
+      font-size: calc(var(--u) * 1.85);
+    }
+
+    & .rede-taxas {
+      font-size: calc(var(--u) * 2.5);
+    }
+
+    & #aneis-desempenho {
+      flex: 1;
+      min-height: 0;
+      grid-template-columns: repeat(var(--colunas-aneis, 3), minmax(0, 1fr));
+      grid-template-rows: repeat(var(--linhas-aneis, 1), minmax(0, 1fr));
+      gap: calc(var(--u) * 1.4);
+      align-items: stretch;
+
+      & > div,
+      & .anel-uso {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 0;
+      }
+      & .anel-uso {
+        flex: 1;
+      }
+      & .anel-area {
+        flex: 1;
+        min-height: 0;
+        container-type: size;
+        display: grid;
+        place-items: center;
+      }
+      & .anel {
+        --tamanho-anel: min(100cqw, 100cqh, calc(var(--u) * 34));
+        width: var(--tamanho-anel);
+        max-width: none;
+
+        & .valor {
+          place-items: center;
+          font-size: min(calc(var(--u) * 4.8), calc(var(--tamanho-anel) * 0.25));
+          line-height: 1;
+        }
+
+        & .valor b {
+          position: relative;
+        }
+
+        & .valor span {
+          position: absolute;
+          left: 100%;
+          bottom: 0.12em;
+          margin-left: 0.12em;
+        }
+      }
+    }
+
+    & #card-clima {
+      & h2 {
+        margin-bottom: calc(var(--u) * 0.9);
+      }
+
+      & .card-clima__resumo {
+        align-items: center;
+        gap: calc(var(--u) * 0.9);
+        text-align: center;
+      }
+
+      & .card-clima__linha {
+        justify-content: center;
+      }
+    }
+
+    & #desconectado {
+      position: fixed;
+      left: 50%;
+      top: 18px;
+      transform: translateX(-50%);
+      z-index: 3;
+    }
+  }
+}
+
+body {
+  &.layout-vertical {
+    --u: min(1vw, 0.47vh);
+    --canvas-width: min(100vw, 100vh);
+    --canvas-height: max(100vw, 100vh);
+
+    & main {
+      --portrait-card-gap: calc(var(--u) * 1.2);
+      width: calc(var(--canvas-width) - 32px);
+      max-width: none;
+      height: calc(100vh - 96px);
+      margin: 28px auto 68px;
+      padding: calc(var(--u) * 1.4) 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
+      gap: var(--portrait-card-gap);
+    }
+
+    & .relogio {
+      width: 100%;
+      flex: 0 0 auto;
+      display: grid;
+      align-items: center;
+      justify-items: center;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'core' 'greet' 'clock' 'date' 'datesub';
+      justify-content: center;
+      gap: calc(var(--u) * 0.35);
+      padding-bottom: clamp(12px, 1.15vh, 24px);
+
+      & > .saudacao {
+        grid-area: greet;
+        justify-self: center;
+      }
+
+      & > #linha-relogio {
+        grid-area: clock;
+        justify-content: center;
+        gap: calc(var(--u) * 1.5);
+      }
+
+      & > #nucleo-jarvis {
+        grid-area: core;
+        width: calc(var(--u) * 17);
+        height: calc(var(--u) * 17);
+        margin: 0 auto;
+      }
+
+      & > .data {
+        grid-area: date;
+        font-size: calc(var(--u) * 2.5);
+      }
+
+      & > .data-complementar {
+        grid-area: datesub;
+      }
+    }
+
+    &.nucleo-oculto .relogio {
+      grid-template-areas: 'greet' 'clock' 'date' 'datesub';
+    }
+
+    & #linha-superior,
+    & #linha-intermediaria,
+    & #linha-rede-processos {
+      display: grid;
+      flex: 1 1 0;
+      min-height: 0;
+      width: 100%;
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+      grid-template-rows: minmax(0, 1fr);
+      align-items: stretch;
+      gap: var(--portrait-card-gap);
+    }
+
+    & #linha-superior > .card,
+    & #linha-intermediaria > .card,
+    & #linha-rede-processos > .card {
+      min-width: 0;
+      min-height: 0;
+      height: 100%;
+      overflow: clip;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    & #card-desempenho {
+      flex: 1.3 1 0;
+      min-height: 0;
+      max-height: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    & #aneis-desempenho {
+      margin-block: auto;
+    }
+
+    & #card-sistema .informacoes {
+      font-size: calc(var(--u) * 1.5);
+    }
+  }
+}
+
+@media (max-width: 759px) {
+  body.layout-vertical :is(#linha-superior, #linha-intermediaria, #linha-rede-processos) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: minmax(0, 1fr);
+    flex-grow: 2;
+  }
+}
+
+body {
+  &.layout-vertical {
+    & #card-clima {
+      & #clima-conteudo {
+        flex: 1 1 auto;
+      }
+
+      & h2 {
+        margin-bottom: calc(var(--u) * 0.9);
+      }
+
+      & .card-clima__resumo {
+        gap: calc(var(--u) * 0.85);
+      }
+
+      & .card-clima__linha {
+        font-size: calc(var(--u) * 1.75);
+      }
+
+      & .card-clima__icone {
+        font-size: min(calc(var(--u) * 13.5), 14vw);
+      }
+
+      & .card-clima__temperatura {
+        font-size: calc(var(--u) * 7.2);
+      }
+    }
+  }
+}
+
+@media (max-height: 950px) {
+  body {
+    &.layout-vertical {
+      --u: min(1vw, 0.45vh);
+    }
+  }
+
+  body {
+    &.layout-horizontal {
+      --u: min(1vw, 0.51vh);
+    }
+  }
+}

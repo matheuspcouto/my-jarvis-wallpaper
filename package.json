@@ -1,0 +1,57 @@
+{
+  "name": "my-jarvis-wallpaper",
+  "version": "0.1.0",
+  "description": "Wallpaper para Windows com núcleo reativo ao áudio e métricas locais no Wallpaper Engine.",
+  "author": {
+    "name": "Matheus Pimentel do Couto",
+    "github": "https://github.com/matheuspcouto",
+    "linkedin": "https://www.linkedin.com/in/matheuspcouto/"
+  },
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=24.13.0"
+  },
+  "scripts": {
+    "prepare": "husky",
+    "lint": "npm run lint:js && npm run lint:md",
+    "lint:js": "eslint . --max-warnings 0 && node scripts/lint-wallpaper.mjs",
+    "lint:md": "markdownlint-cli2 --config package.json --configPointer /markdownlint-cli2",
+    "lint:commits": "commitlint",
+    "lint:staged": "node scripts/validar-privacidade.mjs --staged",
+    "lint:history": "node scripts/validar-privacidade.mjs --historico",
+    "test": "node --test tests/wallpaper.test.mjs tests/privacidade.test.mjs",
+    "check": "npm run lint && npm test",
+    "check:windows": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/validar-pacote.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File tests/validar-desvinculo.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File tests/validar-helper-http.ps1",
+    "reset-project": "npm ci --ignore-scripts --no-audit --no-fund && npm run prepare && npm run check && npm run check:windows && npm run audit:deps",
+    "audit:deps": "npm audit --audit-level=high"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.2.4",
+    "@commitlint/config-conventional": "21.2.4",
+    "@eslint/js": "10.0.1",
+    "@secretlint/secretlint-rule-preset-recommend": "13.1.0",
+    "eslint": "10.14.0",
+    "eslint-plugin-security": "4.2.1",
+    "globals": "17.14.0",
+    "husky": "9.1.7",
+    "markdownlint-cli2": "0.24.0",
+    "secretlint": "13.1.0"
+  },
+  "overrides": {
+    "katex": "0.18.2",
+    "minimatch": "11.0.10",
+    "re2js": "2.8.7"
+  },
+  "markdownlint-cli2": {
+    "globs": ["**/*.md"],
+    "ignores": ["node_modules/**", ".husky/_/**", "graphify-out/**"],
+    "config": {
+      "default": true,
+      "MD013": false,
+      "MD024": {"siblings_only": true},
+      "MD033": false,
+      "MD060": false
+    }
+  }
+}

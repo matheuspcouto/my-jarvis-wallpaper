@@ -1,0 +1,91 @@
+/* Clima */
+#card-clima {
+  container-type: inline-size;
+}
+
+#clima-conteudo {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: calc(var(--u) * 2);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding-inline: calc(var(--u) * 0.8);
+}
+
+.card-clima__icone {
+  place-self: center;
+  width: 100%;
+  text-align: center;
+  font-size: calc(var(--u) * 15);
+  line-height: 1;
+  font-family: 'Segoe UI Emoji', sans-serif;
+}
+
+.card-clima__resumo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: calc(var(--u) * 1.3);
+  min-width: 0;
+}
+
+.card-clima__temperatura {
+  font-size: calc(var(--u) * 8.8);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.card-clima__linha {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.8);
+  color: var(--muted);
+  font-size: calc(var(--u) * 1.85);
+  line-height: 1.35;
+
+  & svg {
+    flex: 0 0 auto;
+    width: 1.1em;
+    height: 1.1em;
+    fill: currentColor;
+  }
+}
+
+.card-clima__cidade span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-clima__umidade span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.card-clima__mensagem {
+  font-size: calc(var(--u) * 1.8);
+  color: var(--muted);
+}
+
+@container (max-width: 360px) {
+  .card-clima__icone {
+    font-size: calc(var(--u) * 10.5);
+  }
+
+  .card-clima__temperatura {
+    font-size: calc(var(--u) * 6.8);
+  }
+
+  .card-clima__resumo {
+    gap: calc(var(--u) * 0.8);
+  }
+
+  .card-clima__linha {
+    font-size: calc(var(--u) * 1.65);
+  }
+}

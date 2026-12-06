@@ -1,0 +1,117 @@
+/* ---------- Relógio ---------- */
+.relogio {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.saudacao {
+  font-size: calc(var(--u) * 2.8);
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.linha-relogio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 5);
+  margin-top: calc(var(--u) * 1);
+}
+
+.horario {
+  font-size: calc(var(--u) * 19);
+  font-weight: 200;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  background: linear-gradient(120deg, var(--text) 30%, var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.linha-relogio.ambos .horario {
+  font-size: calc(var(--u) * 14);
+}
+
+.horario small {
+  font-size: 0.3em;
+  margin-left: 0.15em;
+}
+
+#relogio-analogico {
+  width: calc(var(--u) * 30);
+  aspect-ratio: 1;
+}
+
+.linha-relogio.ambos #relogio-analogico {
+  width: calc(var(--u) * 22);
+}
+
+#relogio-analogico svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.a-face {
+  fill: rgba(var(--card-rgb), var(--card-a));
+  stroke: var(--line);
+  stroke-width: 2;
+}
+
+.a-tick {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  opacity: 0.6;
+}
+
+.a-tick5 {
+  stroke: var(--text);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.a-num {
+  fill: var(--muted);
+  font-size: 15px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.a-hour {
+  stroke: var(--text);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.a-min {
+  stroke: var(--text);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+
+.a-sec {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.a-dot {
+  fill: var(--accent);
+}
+
+.data {
+  font-size: calc(var(--u) * 3.4);
+  font-weight: 300;
+  margin-top: calc(var(--u) * 1.6);
+}
+
+.data-complementar {
+  font-size: calc(var(--u) * 2.1);
+  color: var(--muted);
+  margin-top: calc(var(--u) * 0.6);
+}

@@ -1,0 +1,8 @@
+#nucleo-jarvis {
+  display: block;
+  width: calc(var(--u) * 18);
+  height: calc(var(--u) * 18);
+  margin: calc(var(--u) * -0.3) auto;
+  overflow: visible;
+  pointer-events: none;
+}

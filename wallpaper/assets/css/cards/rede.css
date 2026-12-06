@@ -1,0 +1,32 @@
+/* Rede */
+.rede-taxas {
+  display: flex;
+  justify-content: space-between;
+  font-size: calc(var(--u) * 2.2);
+  font-variant-numeric: tabular-nums;
+
+  & > div {
+    min-width: 0;
+  }
+
+  & div span {
+    display: block;
+    font-size: 0.7em;
+    color: var(--muted);
+  }
+}
+
+.download {
+  color: var(--accent);
+}
+
+.upload {
+  color: var(--accent2);
+}
+
+#grafico-rede {
+  width: 100%;
+  height: calc(var(--u) * 7);
+  margin-top: calc(var(--u) * 1.4);
+  display: block;
+}

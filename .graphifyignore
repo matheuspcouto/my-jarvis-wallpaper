@@ -1,0 +1,35 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# .graphifyignore — My Jarvis Wallpaper | Índice local de código
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# ── Segredos e dados de execução ─────────────────────────────────────────────
+**/pairing.key
+**/helper-key.js
+**/.env
+**/.env.*
+**/*.log
+**/install-state.json
+**/.jarvis-local-install.json
+
+# ── Binários, pacotes e temporários ───────────────────────────────────────────
+**/*.exe
+**/*.dll
+**/*.pdb
+**/*.zip
+**/*.msi
+**/*.tmp
+**/*.previous
+bin/
+obj/
+dist/
+build/
+tmp/
+temp/
+
+# ── Índices, editores e material legado ───────────────────────────────────────
+graphify-out/
+node_modules/
+.husky/_/
+.git/
+.vscode/
+.idea/

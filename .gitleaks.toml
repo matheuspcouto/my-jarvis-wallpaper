@@ -1,0 +1,12 @@
+title = "My Jarvis Wallpaper"
+
+[extend]
+useDefault = true
+
+[[rules]]
+# Detecta a chave de pareamento injetada pelo instalador no JavaScript do wallpaper.
+# O grupo 1 contém somente o valor hexadecimal a ser tratado como segredo.
+id = "jarvis-local-pairing-key"
+description = "Chave de pareamento local do Jarvis em JavaScript"
+regex = '''(?i)myJarvisWallpaperPairingKey.{0,64}["']([a-f0-9]{64})["']'''
+secretGroup = 1

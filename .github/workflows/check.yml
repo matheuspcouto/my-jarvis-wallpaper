@@ -1,0 +1,134 @@
+# Code Check — My Jarvis Wallpaper
+#
+# Jobs separados para segredos, pacote e regressões.
+# O resumo final é o gate: todos os jobs precisam concluir com sucesso.
+
+name: Code Check
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Histórico, auditoria de dependências e varredura de segredos.
+  privacy:
+    name: Segredos e privacidade
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24.13.0'
+          package-manager-cache: false
+      - name: Verificar arquivos privados e histórico
+        run: npm run lint:history
+      - name: Auditar dependências de desenvolvimento
+        run: npm run audit:deps
+      - name: Obter Gitleaks
+        id: gitleaks
+        uses: gacts/gitleaks@v1
+        with:
+          version: '8.30.1'
+          run: false
+          generate-summary: false
+      - name: Verificar segredos com Gitleaks
+        shell: bash
+        env:
+          GITLEAKS_BIN: ${{ steps.gitleaks.outputs.gitleaks-bin }}
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' '88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509' "$GITLEAKS_BIN" | sha256sum --check
+          "$GITLEAKS_BIN" git --config .gitleaks.toml --redact=100 --log-opts="--all HEAD" .
+
+  # Validação do pacote e das convenções de commit no Windows.
+  package:
+    name: Código e pacote
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24.13.0'
+          package-manager-cache: false
+      - name: Validar sintaxe e conteúdo do pacote
+        shell: powershell
+        run: .\scripts\validar-pacote.ps1
+      - name: Instalar ferramentas de lint
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Executar ESLint e Markdownlint
+        run: npm run lint
+      - name: Validar Conventional Commits do PR
+        if: github.event_name == 'pull_request'
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if ! npm run --silent lint:commits -- --quiet --from "$BASE_SHA" --to "$HEAD_SHA"; then
+            echo '::error::Confira o formato Conventional Commits nas mensagens do pull request.'
+            exit 1
+          fi
+
+  # Regressões dos fluxos do wallpaper e do helper em ambiente Windows.
+  regression:
+    name: Testes de regressão
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24.13.0'
+          package-manager-cache: false
+      - name: Anéis, métricas e regras de privacidade com dados sintéticos
+        run: npm test
+      - name: Seleção de monitores com dados sintéticos
+        shell: powershell
+        run: .\tests\validar-desvinculo.ps1
+      - name: Resposta e pareamento do helper local
+        shell: powershell
+        run: .\tests\validar-helper-http.ps1
+
+  # Consolida os resultados mesmo após falhas e bloqueia se algum job não passar.
+  summary:
+    name: Repository Check
+    if: ${{ always() }}
+    needs: [privacy, package, regression]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Consolidar resultados
+        shell: bash
+        env:
+          PRIVACY: ${{ needs.privacy.result }}
+          PACKAGE: ${{ needs.package.result }}
+          REGRESSION: ${{ needs.regression.result }}
+        run: |
+          {
+            echo '## Code Check — My Jarvis Wallpaper'
+            echo '| Verificação | Resultado |'
+            echo '| --- | --- |'
+            printf '| Segredos e privacidade | %s |\n' "$PRIVACY"
+            printf '| Código e pacote | %s |\n' "$PACKAGE"
+            printf '| Testes de regressão | %s |\n' "$REGRESSION"
+          } >> "$GITHUB_STEP_SUMMARY"
+          test "$PRIVACY" = success && test "$PACKAGE" = success && test "$REGRESSION" = success

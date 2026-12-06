@@ -129,7 +129,7 @@ Para o núcleo reagir, habilite a captura e escolha a saída de áudio que está
 
 A pasta do código-fonte é independente da instalação. Ela pode ser guardada para desenvolvimento ou apagada pelo usuário após a remoção. Se uma etapa falhar ou for cancelada, o assistente informa que a remoção ficou incompleta. O Windows pode solicitar reinicialização para liberar um driver.
 
-Para reinstalar o piloto, conclua a remoção e execute `install.vbs` novamente.
+Para reinstalar o wallpaper, conclua a remoção e execute `install.vbs` novamente.
 
 <a id="estrutura"></a>
 
